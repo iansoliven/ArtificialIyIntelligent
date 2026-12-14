@@ -1,0 +1,6 @@
+output/*
+!output/pdf/
+!output/Learning-Machines.html
+tmp/
+.playwright-cli/
+node_modules/

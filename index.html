@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Play with MENACE, Hexapawn and an analog perceptron. Follow the beads and dials to see how machines learn.">
+  <title>Learning Machines · MENACE</title>
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="machines.js"></script>
+  <script defer src="art.js"></script>
+  <script defer src="perceptron.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <svg style="position:absolute;pointer-events:none" width="0" height="0" aria-hidden="true">
+    <defs>
+      <filter id="rough">
+        <feTurbulence baseFrequency=".43" type="fractalNoise" numOctaves="3" result="noise"/>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.6" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+    </defs>
+  </svg>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="#menace"><img src="assets/mark.svg" alt="" width="37" height="37">Learning Machines</a>
+      <nav aria-label="Experiments" id="tabs"></nav>
+      <div class="utilities">
+        <button id="sound" data-act="sound" class="icon-btn" aria-label="Turn on sound"></button>
+        <span class="sep"></span>
+        <button id="guide" data-act="overview" class="plain"></button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div id="intro" class="intro"></div>
+    <div id="bench"></div>
+    <p class="storage-note" hidden>Browser storage is unavailable. Your progress will last until this page closes.</p>
+    <noscript>Please enable JavaScript to use the experiments. All code and graphics run locally.</noscript>
+  </main>
+  <dialog id="popup" aria-labelledby="dialog-title">
+    <div class="dialog-head">
+      <h2 id="dialog-title"></h2>
+      <button data-act="close" class="icon-btn" aria-label="Close dialog"></button>
+    </div>
+    <div id="dialog-body"></div>
+  </dialog>
+  <div id="live" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>
