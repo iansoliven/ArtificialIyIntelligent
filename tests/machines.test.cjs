@@ -108,6 +108,28 @@ test('MENACE has no learning credit for a forced ninth move', () => {
   assert.equal(game.result,'draw');
 });
 
+test('the red bead game in the manuscript changes exactly three drawers', () => {
+  // A zero draw selects the first remaining bead and the first square it names.
+  const player = new Matchboxes(MENACE, null, () => 0);
+  const game = player.start();
+  for (const to of [4, 1, 7]) {
+    player.draw(game);
+    assert.ok(player.human(game, {to}));
+  }
+  assert.equal(game.result, 'loss');
+  assert.deepEqual(game.line, [1,4,7]);
+  assert.equal(player.save().learned.length, 3);
+  const ledger = game.trace.map(entry => {
+    const { box, groups, total } = player.inspect(entry.board);
+    return [box.id, entry.move.to, entry.before, entry.total, groups[entry.index].count, total];
+  });
+  assert.deepEqual(ledger, [
+    [1, 0, 4, 12, 3, 11],
+    [4, 8, 3, 12, 2, 11],
+    [48, 6, 2, 10, 1, 9],
+  ]);
+});
+
 test('illegal moves and abandoned games leave all memories untouched', () => {
   const m = new Matchboxes(MENACE);
   const g = m.start();
@@ -169,6 +191,33 @@ test('Hexapawn resignation removes the previous selected move', () => {
   assert.equal(g.trace.length,1);
   assert.equal(g.trace[0].change,-1);
   assert.equal(robot.inspect(g.trace[0].board).groups[g.trace[0].index].count,0);
+});
+
+test('the two-envelope lesson empties #007 and then removes slip 1 from #002', () => {
+  const robot = new Matchboxes(HEX, null, () => 0);
+  const captures = [{from:4, to:2}, {from:5, to:1}];
+  for (let round = 0; round < 3; round++) {
+    const game = robot.start();
+    assert.ok(robot.human(game, {from:7, to:4}));
+    const first = robot.inspect(game.board).box;
+    assert.equal(first.id, 2);
+    robot.draw(game);
+    assert.deepEqual(game.trace[0].move, {from:0, to:3});
+    assert.ok(robot.human(game, {from:8, to:5}));
+    const second = robot.inspect(game.board);
+    assert.equal(second.box.id, 7);
+    assert.equal(second.total, 2 - round);
+    robot.draw(game);
+    if (round < 2) {
+      assert.equal(game.trace[1].index, round);
+      assert.ok(robot.human(game, captures[round]));
+      assert.deepEqual(first.counts, [1,1,1,1]);
+    } else {
+      assert.equal(game.resigned, 7);
+      assert.deepEqual(first.counts, [0,1,1,1]);
+    }
+    assert.equal(game.result, 'loss');
+  }
 });
 
 test('threshold unit updates bias, uses only active inputs, and learns AND and OR', () => {

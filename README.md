@@ -1,10 +1,23 @@
 # Learning Machines
 
-[Open the offline lab](output/Learning-Machines.html) · [Print the Hexapawn kit](output/pdf/Hexapawn-Tabletop-Kit.pdf)
+[Open the offline lab](output/Learning-Machines.html) · [Read the illustrated guide](manuscript/README.md) · [Print the Hexapawn kit](output/pdf/Hexapawn-Tabletop-Kit.pdf)
 
 Where does a machine store what it learns? In these three experiments you can point to the memory, predict a choice and see what changed after a mistake.
 
-Double-click **Learning-Machines.html** in the `output` folder in a modern browser. That file contains the experiments, fonts, illustrations and printable kit. It works without installation or an internet connection. The historical reading links open external sites.
+Download **Learning-Machines.html** from the `output` folder and open it in a modern browser. The experiments, fonts, illustrations, manuscript and printable kit all work offline. Both PDFs are available under **Lab guide**. The historical reading links open external sites.
+
+## What the Matchbox Remembers
+
+Take one red bead out of a matchbox. Why is blue more likely now? This illustrated introduction follows a single lost game from the board into the drawers. It goes on to explore how machines learn from examples, what practice leaves out and why two switches can defeat a single artificial neuron.
+
+[Read on GitHub](manuscript/README.md) · [Print the 16-page PDF](output/pdf/What-the-Matchbox-Remembers.pdf) · [Download the editable Word edition](manuscript/What-the-Matchbox-Remembers.docx)
+
+| Pages | Try it with the lab |
+| --- | --- |
+| 1–5 | Trace a MENACE loss, change a copy of the opening box and compare practice against two opponents. |
+| 6–8 | Use cards #002 and #007 to see a lesson travel backward. Find out where a mechanical mouse stores its route. |
+| 9–12 | Predict each perceptron correction and solve XOR with three units on paper. |
+| 13–16 | Follow a weight into a pencil lead, a spring and a transistor. Design a test for unfamiliar handwriting and check the experiment totals. |
 
 ## A first session
 
@@ -53,17 +66,21 @@ Edit `index.html`, `styles.css` and the source scripts directly. Open `index.htm
 | `app.js` | Manage games, practice sessions, the library, sample draws and local saves |
 | `perceptron.js` | Render the dials, score, training examples and clipped decision boundary |
 | `tools/tabletop.py` | Build the physical deck directly from the Hexapawn model |
-| `tools/portable.cjs` | Bundle the HTML, scripts, styles, font licenses and PDF into one portable file |
+| `tools/portable.cjs` | Bundle the HTML, scripts, styles, font licenses and both PDFs into one portable file |
+| `tools/test-opponents.cjs` | Reproduce the manuscript's comparison by freezing MENACE after practice and playing 120,000 test games |
+| `tools/manuscript.py` | Build the Word edition from the illustrated Markdown in `manuscript/` |
 
-Use Node.js 20 or later for tests and packaging. Only PDF regeneration needs Python 3 and ReportLab. The PDF already in `output/pdf` is sufficient for regular HTML builds.
+Use Node.js 20 or later for tests, the experiment and packaging. Both PDFs are already in `output/pdf`. No Python installation is needed for a regular HTML build.
 
 ```powershell
 node --test tests/machines.test.cjs
-python tools/tabletop.py
+node tools/test-opponents.cjs
 node tools/portable.cjs
 ```
 
-Regenerate the kit if the Hexapawn rules or IDs change. Rebuild the portable HTML after changing the sources or PDF. The tests check all reachable positions in both games, sampled training outcomes, credit assignment, resignation, persistence and the behavior of the threshold unit. The optional local preview command is `python -m http.server 8171 --bind 127.0.0.1`.
+Run `python tools/tabletop.py` with Python 3 and ReportLab if the Hexapawn rules or IDs change. After editing the manuscript's Markdown or figures, run `python tools/manuscript.py` with Python 3 and python-docx, then export the Word edition to `output/pdf/What-the-Matchbox-Remembers.pdf` with heading bookmarks. Rebuild the portable HTML after changing the app or either PDF.
+
+The tests check all reachable positions in both games, the worked games in the manuscript, sampled training outcomes, credit assignment, resignation, persistence and the behavior of the threshold unit. The optional local preview command is `python -m http.server 8171 --bind 127.0.0.1`.
 
 The local fonts are [Space Grotesk](https://fontsource.org/fonts/space-grotesk), [Manrope](https://fontsource.org/fonts/manrope), [IBM Plex Mono](https://fontsource.org/fonts/ibm-plex-mono) and [Caveat](https://fontsource.org/fonts/caveat). Their licenses accompany the files in `assets/fonts` and the standalone build.
 

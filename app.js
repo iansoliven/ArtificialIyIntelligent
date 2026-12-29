@@ -319,6 +319,9 @@
     ];
     dialog('guide', 'Lab guide', `<p>Where does a machine store what it learns? Follow one move, inspect the memory it changes, then try a different learning rule.</p>
       <div class="lessons">${names.map((id,i) => `<button data-lesson="${id}"><strong>${icon(id,20)}${pages[id].title}${icon('arrow',17)}</strong><span>${tasks[i]}</span></button>`).join('')}</div>
+      <h3>Read along</h3>
+      <p>Follow a losing bead through a game, teach two envelopes to play Hexapawn and find out why one neuron needs help with XOR.</p>
+      <p><a class="kit-link" download="What-the-Matchbox-Remembers.pdf" href="output/pdf/What-the-Matchbox-Remembers.pdf">Download What the Matchbox Remembers (PDF, 16 pages)</a></p>
       <h3>Build one on a table</h3>
       <p>Use 19 envelopes or small boxes. The three printable pages include the board, counters and numbered paper slips that stand in for beads.</p>
       <p>${kit}</p>

@@ -7,7 +7,7 @@ function read(file) { return fs.readFileSync(path.join(root, file), 'utf8'); }
 function uri(file, mime) {
   return 'data:' + mime + ';base64,' + fs.readFileSync(path.join(root, file)).toString('base64');
 }
-const kit = 'output/pdf/Hexapawn-Tabletop-Kit.pdf';
+const pdfs = new Set();
 const scripts = [];
 const licenses = [];
 const css = read('styles.css').replace(/url\("(assets\/fonts\/[^"]+\.woff2)"\)/g, (_, file) => {
@@ -18,13 +18,16 @@ const page = read('index.html')
   .replaceAll('assets/mark.svg', uri('assets/mark.svg', 'image/svg+xml'))
   .replace('<link rel="stylesheet" href="styles.css">', () => '<style>\n' + css + '\n</style>')
   .replace(/ *<script defer src="([^"]+)"><\/script>\s*/g, (_, file) => {
-    const source = read(file).replace(kit, () => uri(kit, 'application/pdf'));
+    const source = read(file).replace(/output\/pdf\/[\w-]+\.pdf/g, pdf => {
+      pdfs.add(pdf);
+      return uri(pdf, 'application/pdf');
+    });
     scripts.push('<script>\n' + source.replace(/<\/script>/gi, '<\\/script>') + '\n</script>');
     return '\n';
   })
   .replace('</body>', () => scripts.join('\n') + '\n</body>')
   .replace('</head>', () => '<!--\nFont licenses\n' + licenses.join('\n').replaceAll('-->', '-- >') + '\n-->\n</head>');
-if (scripts.length !== 4 || licenses.length !== 4 || !page.includes('data:application/pdf;base64,')) {
+if (scripts.length !== 4 || licenses.length !== 4 || pdfs.size !== 2) {
   throw new Error('The offline build is missing an asset.');
 }
 const dest = path.join(root, 'output', 'Learning-Machines.html');
